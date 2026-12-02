@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered patient account profile stored privately per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Patient full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 150,
+          "description": "Patient email address."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30,
+          "description": "Patient contact phone number."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "fullName", "email", "phone", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient consultation booking record at WeCare Hospitals.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the patient who owns this booking."
+        },
+        "referenceCode": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^WC-[0-9]{4}-[0-9]{4}$",
+          "description": "Hospital appointment reference identifier."
+        },
+        "departmentId": {
+          "type": "string",
+          "enum": ["cardiology", "neurology", "orthopedics", "pediatrics", "oncology", "gynecology"],
+          "maxLength": 40,
+          "description": "Medical department identifier."
+        },
+        "doctorId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Attending physician identifier."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Scheduled consultation date (YYYY-MM-DD)."
+        },
+        "timeSlot": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 20,
+          "description": "Scheduled consultation time slot."
+        },
+        "visitType": {
+          "type": "string",
+          "enum": ["In-Person Consultation", "Follow-Up Visit", "Second Opinion"],
+          "maxLength": 40,
+          "description": "Consultation visit type."
+        },
+        "patientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Patient full name."
+        },
+        "patientPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30,
+          "description": "Patient contact phone."
+        },
+        "patientEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 150,
+          "description": "Patient confirmation email."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Optional clinical notes or symptoms."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Confirmed", "Completed", "Cancelled"],
+          "maxLength": 20,
+          "description": "Current appointment status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when booking was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when booking was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "referenceCode",
+        "departmentId",
+        "doctorId",
+        "date",
+        "timeSlot",
+        "visitType",
+        "patientName",
+        "patientPhone",
+        "patientEmail",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private patient account profiles keyed by Firebase Auth UID."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Patient appointment bookings owned by userId."
+    }
+  }
+}

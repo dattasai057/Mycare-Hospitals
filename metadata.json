@@ -1,0 +1,6 @@
+{
+  "name": "WeCare Hospitals",
+  "description": "WeCare Hospitals is a modern multispeciality medical center offering specialized care across Cardiology, Neurology, Orthopedics, Pediatrics, Oncology, and Gynecology with online appointment booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
