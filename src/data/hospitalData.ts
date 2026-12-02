@@ -1,12 +1,18 @@
 import { Department, Doctor } from '../types';
+import heroAtriumImg from '../assets/images/hero_hospital_atrium_1796208472375.jpg';
+import aboutTeamImg from '../assets/images/about_clinical_team_1796208472941.jpg';
+import docEvelynReedImg from '../assets/images/doctor_female_cardiologist_1796208472356.jpg';
+import docEliasThorneImg from '../assets/images/doctor_male_neurologist_1796208473366.jpg';
+import docAnjaliRaoImg from '../assets/images/doctor_female_pediatrician_1796208473816.jpg';
+import docArisBennettImg from '../assets/images/doctor_male_orthopedic_1796208472602.jpg';
 
 export const HOSPITAL_ASSETS = {
-  heroAtrium: '/src/assets/images/hero_hospital_atrium_1796208472375.jpg',
-  aboutTeam: '/src/assets/images/about_clinical_team_1796208472941.jpg',
-  docEvelynReed: '/src/assets/images/doctor_female_cardiologist_1796208472356.jpg',
-  docEliasThorne: '/src/assets/images/doctor_male_neurologist_1796208473366.jpg',
-  docAnjaliRao: '/src/assets/images/doctor_female_pediatrician_1796208473816.jpg',
-  docArisBennett: '/src/assets/images/doctor_male_orthopedic_1796208472602.jpg',
+  heroAtrium: heroAtriumImg,
+  aboutTeam: aboutTeamImg,
+  docEvelynReed: docEvelynReedImg,
+  docEliasThorne: docEliasThorneImg,
+  docAnjaliRao: docAnjaliRaoImg,
+  docArisBennett: docArisBennettImg,
 };
 
 export const DEPARTMENTS: Department[] = [
